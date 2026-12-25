@@ -1,0 +1,3 @@
+language: prose
+message: 'a FIXME in prose'
+regex: '\bFIXME\b'

@@ -1,0 +1,5 @@
+# The ast-grep rule finding each language's comments, for rules of language "comment".
+cpp:
+  kind: comment
+python:
+  kind: comment

@@ -1,0 +1,10 @@
+language: cpp
+message: 'assert without message'
+rule:
+  pattern: assert($$$)
+  not:
+    has:
+      kind: argument_list
+      has:
+        pattern: $COND && $MSG
+        has: {field: right, kind: string_literal}

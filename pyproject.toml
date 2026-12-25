@@ -1,0 +1,104 @@
+[project]
+name = "francis"
+version = "0.1.0"
+description = "Guards that hold an AI coding agent's tool calls to its user's rules: the commands it may run, the text it may write, the files it may touch."
+readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "ast-grep-py==0.51.4",
+    "markdown-it-py>=3",
+    "msgspec>=0.23.0",
+    "patiencediff>=1.0.2",
+    "pyyaml",
+]
+
+[project.scripts]
+francis = "francis.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff==0.17.8",
+    "pyright==1.1.411",
+    "pytest==9.2.0",
+    "pytest-xdist==3.9.0",
+    "pytest-cov==7.1.0",
+    "coverage==7.18.0",
+    "pre-commit==4.7.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-n auto"
+
+# `patch` also measures the hooks that the tests start as subprocesses.
+[tool.coverage.run]
+source_pkgs = ["francis"]
+branch = true
+parallel = true
+patch = ["subprocess"]
+
+# Every line and branch, so that a change that leaves code untested fails. The
+# last case of a match marked "pragma: no branch: exhaustive" covers every
+# type left, as pyright proves in strict mode: no input takes the branch past
+# it.
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
+skip_covered = true
+
+[tool.pyright]
+include = ["src", "tests"]
+extraPaths = ["tests"]
+typeCheckingMode = "strict"
+# Beyond strict mode; not reportImplicitOverride, as Python 3.11 lacks typing.override.
+reportUnnecessaryTypeIgnoreComment = "error"
+reportImportCycles = "error"
+reportUninitializedInstanceVariable = "error"
+reportPropertyTypeMismatch = "error"
+reportShadowedImports = "error"
+reportCallInDefaultInitializer = "error"
+venvPath = "."
+venv = ".venv"
+
+[tool.ruff]
+# Sorts the tests' shared modules (judging, runner) with first-party imports.
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    # Each definition is described by the comment above it, not a docstring.
+    "D",
+    "CPY001",
+    "S101",
+    # A hook defers each import to the path that needs it: imports slow every tool call.
+    "PLC0415",
+    # Subprocesses take argument lists, never a shell string, and find programs on PATH.
+    "S603",
+    "S607",
+    "TRY003",
+    "EM101",
+    "EM102",
+    "COM812",
+    # A choice among alternatives is one if/elif/else chain, even when branches return.
+    "RET505",
+    "PLR0911",
+    "PLR0912",
+    "PLR0915",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+"src/francis/{cli,check_policy,check_rules}.py" = ["T201"]
+"src/francis/claude/{check_settings,protocol}.py" = ["T201"]
+"tests/**" = ["PLR2004", "PT018", "FBT001"]
+"tests/test_properties.py" = ["S311"]
+"tests/data/record_bash_words.py" = ["S311", "INP001"]

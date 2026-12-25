@@ -1,0 +1,3 @@
+language: any
+message: 'an em-dash or en-dash'
+regex: '[\N{EM DASH}\N{EN DASH}]'

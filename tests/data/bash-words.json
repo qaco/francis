@@ -1,0 +1,2925 @@
+{
+ "bash": "5.3.12(1)-release",
+ "cases": [
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w -x./p$'' $'c' ${x}{d}",
+   "words": [
+    "-x./p",
+    "c",
+    "a",
+    "b{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w -xae_f '\"'{a,b}${x} '\\n''''\"'",
+   "words": [
+    "-xae_f",
+    "\"aa",
+    "b",
+    "\"ba",
+    "b",
+    "\\n\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z}b1 {,c} {p,{q,r}}\"${y}\"${y}",
+   "words": [
+    "c",
+    "b1",
+    "c",
+    "p",
+    "q",
+    "r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ./p''$'' {,c}./p{a,b} $'c'$'c'",
+   "words": [
+    "./p",
+    "./pa",
+    "./pb",
+    "c./pa",
+    "c./pb",
+    "cc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{'$x'${x}@g ${y}${y} ${z}{a,b}$'c'",
+   "words": [
+    "{$xa",
+    "b@g",
+    "c",
+    "ac",
+    "c",
+    "bc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ./p\"'\" \"\\$x\"\"a b\" \\a${x}''",
+   "words": [
+    "./p'",
+    "$xa b",
+    "aa",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"${y} \\'./p \"a b\"",
+   "words": [
+    "\"",
+    "'./p",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"a b\"'$x' \"\"{,c}$'' \"\\$x\"",
+   "words": [
+    "a b$x",
+    "",
+    "c",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w -x{p,{q,r}} 'a b' '\"'{d}${x}",
+   "words": [
+    "-xp",
+    "-xq",
+    "-xr",
+    "a b",
+    "\"{d}a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{${z} {d}e_f\"$x\" @g-x",
+   "words": [
+    "{",
+    "c",
+    "{d}e_fa  b",
+    "@g-x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\"'${y}'a b' '{a,b}'$'c'{a,b} '{a,b}'",
+   "words": [
+    "\"a b",
+    "{a,b}ca",
+    "{a,b}cb",
+    "{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\"'e_f$'' \\'${y}\"a b\" \\a'\\n'$'c'\"\"",
+   "words": [
+    "\"e_f",
+    "'a b",
+    "a\\nc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{\"\"${y}${x} \\''$x' \"'\"${y}",
+   "words": [
+    "{a",
+    "b",
+    "'$x",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"$x\" ${z} $'c'",
+   "words": [
+    "a  b",
+    "c",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"a b\" ${z} \"${y}\"${z}",
+   "words": [
+    "a b",
+    "c",
+    "",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w @g@g $'c' '{a,b}'",
+   "words": [
+    "@g@g",
+    "c",
+    "{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '''$x' $''${y} ''",
+   "words": [
+    "$x",
+    "",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\" \"\\$x\"a \"$x\"",
+   "words": [
+    "",
+    "$xa",
+    "a  b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{\"${y}\"'{a,b}''\\n' \"a b\" {,c}",
+   "words": [
+    "{{a,b}\\n",
+    "a b",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w -x'\\n' \"a b\" 'a b'",
+   "words": [
+    "-x\\n",
+    "a b",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"'\" {a,b} $'c'c.d",
+   "words": [
+    "'",
+    "a",
+    "b",
+    "cc.d"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a${z} \\\"\"${y}\" '$x'",
+   "words": [
+    "a",
+    "c",
+    "\"",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z}${z} \"\\$x\" {p,{q,r}}\"a b\"{d}",
+   "words": [
+    "c",
+    "c",
+    "$x",
+    "pa b{d}",
+    "qa b{d}",
+    "ra b{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $''./p\"$x\" \\'$'c'e_f\"'\" \"${y}\"",
+   "words": [
+    "./pa  b",
+    "'ce_f'",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x} ${y} {p,{q,r}}'\\n'$''",
+   "words": [
+    "a",
+    "b",
+    "p\\n",
+    "q\\n",
+    "r\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z}{,c} @g ${x}",
+   "words": [
+    "c",
+    "c",
+    "c",
+    "@g",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"$x\"{d}${x} '\\n' {d}{,c}",
+   "words": [
+    "a  b{d}a",
+    "b",
+    "\\n",
+    "{d}",
+    "{d}c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"{a,b}${x}\"\" ${z} \\''\"'$''",
+   "words": [
+    "\"aa",
+    "b",
+    "\"ba",
+    "b",
+    "c",
+    "'\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a'{a,b}'$'c' {,c} \\{${x}'{a,b}'$'c'",
+   "words": [
+    "a{a,b}c",
+    "c",
+    "{a",
+    "b{a,b}c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '$x'\"$x\" ${y}{d} \"\\$x\"$'c''{a,b}'",
+   "words": [
+    "$xa  b",
+    "{d}",
+    "$xc{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w @ga \"\"{p,{q,r}}c.d ${z}\"'\"",
+   "words": [
+    "@ga",
+    "pc.d",
+    "qc.d",
+    "rc.d",
+    "c",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}\"${y}\" {d}e_f$'' {p,{q,r}}$''",
+   "words": [
+    "{d}",
+    "{d}e_f",
+    "p",
+    "q",
+    "r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\"'${z}${x} $''$''${z} {p,{q,r}}{,c}",
+   "words": [
+    "\"",
+    "c",
+    "a",
+    "b",
+    "",
+    "c",
+    "p",
+    "pc",
+    "q",
+    "qc",
+    "r",
+    "rc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {p,{q,r}}{d}\"$x\" \\'\"\"$'' '\"'${x}",
+   "words": [
+    "p{d}a  b",
+    "q{d}a  b",
+    "r{d}a  b",
+    "'",
+    "\"a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}-xe_f {p,{q,r}}{a,b}$'' '$x'\"${y}\"a",
+   "words": [
+    "-xe_f",
+    "pa",
+    "pb",
+    "qa",
+    "qb",
+    "ra",
+    "rb",
+    "$xa"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a${z}{a,b} ${z}'\"' \"'\"\"\"",
+   "words": [
+    "a",
+    "c",
+    "a",
+    "a",
+    "c",
+    "b",
+    "c",
+    "\"",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w @g${y}\"\\$x\" 'a b'{p,{q,r}} \\{{p,{q,r}}${y}$'c'",
+   "words": [
+    "@g$x",
+    "a bp",
+    "a bq",
+    "a br",
+    "{pc",
+    "{qc",
+    "{rc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $''\"\\$x\"'a b' b1 \\{'a b'",
+   "words": [
+    "$xa b",
+    "b1",
+    "{a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b} {,c}c.d $'c'",
+   "words": [
+    "a",
+    "b",
+    "c.d",
+    "cc.d",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '$x' ${y}'\"'{,c} \\'a",
+   "words": [
+    "$x",
+    "\"",
+    "\"c",
+    "'a"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\\$x\"${y} {p,{q,r}} $'c'",
+   "words": [
+    "$x",
+    "p",
+    "q",
+    "r",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'''a b'$'' c.d'a b'\"a b\" $'c'",
+   "words": [
+    "a b",
+    "c.da ba b",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $''\"\"\"${y}\" c.d $'c'\"'\"",
+   "words": [
+    "",
+    "c.d",
+    "c'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}{a,b}{,c} 'a b''a b' \\{e_f",
+   "words": [
+    "a",
+    "ac",
+    "b",
+    "bc",
+    "a ba b",
+    "{e_f"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{\"a b\"\"a b\"'{a,b}' {d}e_f \"a b\"\"a b\"",
+   "words": [
+    "{a ba b{a,b}",
+    "{d}e_f",
+    "a ba b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"${y}\"{p,{q,r}}\"\\$x\" $'c' \\\"\"'\"$''",
+   "words": [
+    "p$x",
+    "q$x",
+    "r$x",
+    "c",
+    "\"'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{${z}${z}${z} \\a'$x'\"\\$x\"${y} \\a${x}",
+   "words": [
+    "{",
+    "c",
+    "c",
+    "c",
+    "a$x$x",
+    "aa",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"${y}\"\"${y}\" b1\"\"\"${y}\" $''\"\"",
+   "words": [
+    "",
+    "b1",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w b1c.d$'' {,c}$'' ${x}b1\"\"",
+   "words": [
+    "b1c.d",
+    "",
+    "c",
+    "a",
+    "bb1"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\"' ${z} \"a b\"",
+   "words": [
+    "\"",
+    "c",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '' ${y} \"$x\"'{a,b}'$'c'",
+   "words": [
+    "",
+    "a  b{a,b}c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\"'{a,b}\"\\$x\" $'c'$''-x '\\n'",
+   "words": [
+    "\"a$x",
+    "\"b$x",
+    "c-x",
+    "\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w @g\"'\"{,c} $''${z}${y} \\\"$'c'${x}\"\"",
+   "words": [
+    "@g'",
+    "@g'c",
+    "",
+    "c",
+    "\"ca",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b}\"\\$x\"$'' \\'@g \"${y}\"{d}",
+   "words": [
+    "a$x",
+    "b$x",
+    "'@g",
+    "{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ./p\"$x\" \"${y}\" \"'\"\"\"",
+   "words": [
+    "./pa  b",
+    "",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\\$x\"'' $'c'b1'$x' \"$x\"",
+   "words": [
+    "$x",
+    "cb1$x",
+    "a  b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {p,{q,r}}a '{a,b}'$''e_f ${z}$'c'\"\"",
+   "words": [
+    "pa",
+    "qa",
+    "ra",
+    "{a,b}e_f",
+    "c",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w @g''{a,b} $''{d}$'c' '\"'",
+   "words": [
+    "@ga",
+    "@gb",
+    "{d}c",
+    "\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y} {p,{q,r}}${y} {,c}",
+   "words": [
+    "p",
+    "q",
+    "r",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z} ${y} '$x'\"$x\"",
+   "words": [
+    "c",
+    "$xa  b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z}'\"'\"${y}\" $'c'$'' '{a,b}'''",
+   "words": [
+    "c",
+    "\"",
+    "c",
+    "{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{'a b'${y}${z} \\\"${y}$'' \\\"\"$x\"e_f${z}",
+   "words": [
+    "{a b",
+    "c",
+    "\"",
+    "\"a  be_f",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w b1${x}${z} \"a b\"@g {p,{q,r}}",
+   "words": [
+    "b1a",
+    "b",
+    "c",
+    "a b@g",
+    "p",
+    "q",
+    "r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a${z}${y} 'a b'\"$x\" a{a,b}",
+   "words": [
+    "a",
+    "c",
+    "a ba  b",
+    "aa",
+    "ab"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"${x}\"a b\" {p,{q,r}}e_f \"a b\"\"\"{p,{q,r}}",
+   "words": [
+    "\"a",
+    "ba b",
+    "pe_f",
+    "qe_f",
+    "re_f",
+    "a bp",
+    "a bq",
+    "a br"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w e_f${z} $''\"$x\"{,c} ${x}'$x''\"'",
+   "words": [
+    "e_f",
+    "c",
+    "a  b",
+    "a  bc",
+    "a",
+    "b$x\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}${y} e_f\"a b\"{,c} \"\\$x\"{p,{q,r}}'a b'",
+   "words": [
+    "e_fa b",
+    "e_fa bc",
+    "$xpa b",
+    "$xqa b",
+    "$xra b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"'\"'\"${y}\"\"$x\" $'c'${x} @g{p,{q,r}}$'c'",
+   "words": [
+    "\"\"a  b",
+    "ca",
+    "b",
+    "@gpc",
+    "@gqc",
+    "@grc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}\"${y}\"$'' $'c' \\'c.d",
+   "words": [
+    "{d}",
+    "c",
+    "'c.d"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"'\"{,c}$'c' ${y} {,c}",
+   "words": [
+    "'c",
+    "'cc",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b}${y} \"\\$x\"{p,{q,r}} \\\"\"\"",
+   "words": [
+    "a",
+    "b",
+    "$xp",
+    "$xq",
+    "$xr",
+    "\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"{d}\"\"c.d \\\"{p,{q,r}}$'c' {p,{q,r}}{d}",
+   "words": [
+    "\"{d}c.d",
+    "\"pc",
+    "\"qc",
+    "\"rc",
+    "p{d}",
+    "q{d}",
+    "r{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {p,{q,r}}$'' $'''$x'./p b1$''{,c}",
+   "words": [
+    "p",
+    "q",
+    "r",
+    "$x./p",
+    "b1",
+    "b1c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w -x./p$'c' ${x} '\\n'{p,{q,r}}@g",
+   "words": [
+    "-x./pc",
+    "a",
+    "b",
+    "\\np@g",
+    "\\nq@g",
+    "\\nr@g"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c' c.d \\'$''",
+   "words": [
+    "c",
+    "c.d",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w c.de_f 'a b'@g\"\\$x\" ${x}",
+   "words": [
+    "c.de_f",
+    "a b@g$x",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}${y}${x} $'' ${y}''",
+   "words": [
+    "{d}a",
+    "b",
+    "",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\\n'\"${y}\" \\a$'c''$x'\"$x\" $'c'${x}${y}",
+   "words": [
+    "\\n",
+    "ac$xa  b",
+    "ca",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"{a,b} {d} \\\"${x}{a,b}'\"'",
+   "words": [
+    "\"a",
+    "\"b",
+    "{d}",
+    "\"a",
+    "ba\"",
+    "\"a",
+    "bb\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}\"\"'$x' $''c.d $'c'\"'\"${x}",
+   "words": [
+    "{d}$x",
+    "c.d",
+    "c'a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}@g \\\"{a,b} ${x}{p,{q,r}}${z}",
+   "words": [
+    "a",
+    "b@g",
+    "\"a",
+    "\"b",
+    "a",
+    "bp",
+    "c",
+    "a",
+    "bq",
+    "c",
+    "a",
+    "br",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {p,{q,r}}{,c} ${y} e_f''",
+   "words": [
+    "p",
+    "pc",
+    "q",
+    "qc",
+    "r",
+    "rc",
+    "e_f"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\"$'' '$x'${x}$'c' ${y}'a b'e_f",
+   "words": [
+    "",
+    "$xa",
+    "bc",
+    "a be_f"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{'$x'${z} \"$x\"'\\n'{a,b} @g${x}",
+   "words": [
+    "{$x",
+    "c",
+    "a  b\\na",
+    "a  b\\nb",
+    "@ga",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w c.d${x} $'' c.d$'c'",
+   "words": [
+    "c.da",
+    "b",
+    "",
+    "c.dc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z} ${y} \\'${x}c.d${x}",
+   "words": [
+    "c",
+    "'a",
+    "bc.da",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"'\"e_f {a,b}${y} \"${y}\"",
+   "words": [
+    "'e_f",
+    "a",
+    "b",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ./p\"'\"$'' \"a b\"{a,b}{p,{q,r}} \\a${y}${z}",
+   "words": [
+    "./p'",
+    "a bap",
+    "a baq",
+    "a bar",
+    "a bbp",
+    "a bbq",
+    "a bbr",
+    "a",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c''\\n' 'a b' {,c}",
+   "words": [
+    "c\\n",
+    "a b",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"c.d\"${y}\"\"'\" {a,b}-x \\\"e_f${z}{d}",
+   "words": [
+    "\"c.d'",
+    "a-x",
+    "b-x",
+    "\"e_f",
+    "c",
+    "{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"c.d \"\\$x\"'a b'\"\\$x\" \\a{a,b}",
+   "words": [
+    "\"c.d",
+    "$xa b$x",
+    "aa",
+    "ab"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\\n' 'a b' ${x}",
+   "words": [
+    "\\n",
+    "a b",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'' \\'${x} $''\"a b\"$'c'",
+   "words": [
+    "",
+    "'a",
+    "b",
+    "a bc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{${y}\"a b\"{d} ${z}${z}$'' {,c}${y}",
+   "words": [
+    "{a b{d}",
+    "c",
+    "c",
+    "",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"a b\"${x} '{a,b}'$'c' \\a{p,{q,r}}$''e_f",
+   "words": [
+    "a ba",
+    "b",
+    "{a,b}c",
+    "ape_f",
+    "aqe_f",
+    "are_f"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z}-x \"'\"b1 \\a{a,b}",
+   "words": [
+    "c",
+    "-x",
+    "'b1",
+    "aa",
+    "ab"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}'a b' {,c}\"${y}\"$'' '\"'",
+   "words": [
+    "a b",
+    "",
+    "c",
+    "\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '''$x'{d} \"\"{,c}e_f \\a$'c'{p,{q,r}}",
+   "words": [
+    "$x{d}",
+    "e_f",
+    "ce_f",
+    "acp",
+    "acq",
+    "acr"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}${y} \\'{,c}${z}\"\\$x\" \\a{d}",
+   "words": [
+    "'",
+    "c",
+    "$x",
+    "'c",
+    "c",
+    "$x",
+    "a{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"{,c}$'''a b' \"a b\" \\'e_f",
+   "words": [
+    "\"a b",
+    "\"ca b",
+    "a b",
+    "'e_f"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'a c.dc.d \"'\"${z}",
+   "words": [
+    "'a",
+    "c.dc.d",
+    "'",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\"' \\\"{d}-x\"\\$x\" {a,b}'$x''$x'",
+   "words": [
+    "\"",
+    "\"{d}-x$x",
+    "a$x$x",
+    "b$x$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'\"\" 'a b' ${x}",
+   "words": [
+    "'",
+    "a b",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w 'a b'b1e_f '\\n'{,c}${y} \"$x\"\"${y}\"\"\\$x\"",
+   "words": [
+    "a bb1e_f",
+    "\\n",
+    "\\nc",
+    "a  b$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c'$'c'$'' @g \"${y}\"\"\\$x\"$''",
+   "words": [
+    "cc",
+    "@g",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}\"$x\" '{a,b}'{p,{q,r}}'\"' 'a b'",
+   "words": [
+    "a",
+    "ba  b",
+    "{a,b}p\"",
+    "{a,b}q\"",
+    "{a,b}r\"",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\" \"a b\"$'c' ''",
+   "words": [
+    "",
+    "a bc",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}e_f \"'\"\"'\"{,c} $'c'",
+   "words": [
+    "a",
+    "be_f",
+    "''",
+    "''c",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\\n' \"a b\" ${x}'a b''$x'",
+   "words": [
+    "\\n",
+    "a b",
+    "a",
+    "ba b$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a'$x' ${z}$'c' $'c'",
+   "words": [
+    "a$x",
+    "c",
+    "c",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"'$x' 'a b'\"a b\" $'c'",
+   "words": [
+    "\"$x",
+    "a ba b",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b}'\\n'$'c' \\a${y}'\"' {,c}${y}${x}",
+   "words": [
+    "a\\nc",
+    "b\\nc",
+    "a\"",
+    "a",
+    "b",
+    "ca",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"a b\" '\\n' \"\\$x\"$'c'",
+   "words": [
+    "a b",
+    "\\n",
+    "$xc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ./p \"\"{d} '\\n''\\n'./p",
+   "words": [
+    "./p",
+    "{d}",
+    "\\n\\n./p"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"$'c'$'c' \\\"{a,b} $''${x}${z}",
+   "words": [
+    "\"cc",
+    "\"a",
+    "\"b",
+    "a",
+    "b",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z}${z} {,c} {,c}",
+   "words": [
+    "c",
+    "c",
+    "c",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '$x''\"' ${y}'{a,b}' '{a,b}'./p{p,{q,r}}",
+   "words": [
+    "$x\"",
+    "{a,b}",
+    "{a,b}./pp",
+    "{a,b}./pq",
+    "{a,b}./pr"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w -x\"$x\" '' ${z}",
+   "words": [
+    "-xa  b",
+    "",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}'{a,b}'${z} {p,{q,r}}{a,b} $''",
+   "words": [
+    "{a,b}",
+    "c",
+    "pa",
+    "pb",
+    "qa",
+    "qb",
+    "ra",
+    "rb",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"$''${y}\"$x\" \\'${y} $''",
+   "words": [
+    "\"a  b",
+    "'",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '{a,b}'$''$'' \"$x\"c.d@g \\\"\"\\$x\"\"\"",
+   "words": [
+    "{a,b}",
+    "a  bc.d@g",
+    "\"$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'$''$''\"'\" $''${x}\"$x\" \\\"'$x''\"'{p,{q,r}}",
+   "words": [
+    "''",
+    "a",
+    "ba  b",
+    "\"$x\"p",
+    "\"$x\"q",
+    "\"$x\"r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ./p'\\n' ./p$'' ${y}\"${y}\"'a b'",
+   "words": [
+    "./p\\n",
+    "./p",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c' $''{,c} \\{$''${x}",
+   "words": [
+    "c",
+    "",
+    "c",
+    "{a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w 'a b'\"'\"-x \"${y}\"${z} \"$x\"",
+   "words": [
+    "a b'-x",
+    "",
+    "c",
+    "a  b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w 'a b'$''${z} @g \\{{,c}",
+   "words": [
+    "a b",
+    "c",
+    "@g",
+    "{",
+    "{c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'@g$'c' '\"'$'' \\a'$x'",
+   "words": [
+    "'@gc",
+    "\"",
+    "a$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ./p '\\n'${z} 'a b'\"$x\"'$x'",
+   "words": [
+    "./p",
+    "\\n",
+    "c",
+    "a ba  b$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{{a,b} '$x'\"\"'\\n' \\a$''",
+   "words": [
+    "{a",
+    "{b",
+    "$x\\n",
+    "a"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {p,{q,r}} \\'{,c}-x${x} \\'$''",
+   "words": [
+    "p",
+    "q",
+    "r",
+    "'-xa",
+    "b",
+    "'c-xa",
+    "b",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"$x\"$''{,c} \\{$''${x} 'a b'",
+   "words": [
+    "a  b",
+    "a  bc",
+    "{a",
+    "b",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{${y}${x} $'' \\\"{,c}$''${z}",
+   "words": [
+    "{a",
+    "b",
+    "",
+    "\"",
+    "c",
+    "\"c",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {,c} '' \\{-x",
+   "words": [
+    "c",
+    "",
+    "{-x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c' \\{$'c' ${z}$'c'${y}",
+   "words": [
+    "c",
+    "{c",
+    "c",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w a'{a,b}' \\a-x \\\"{a,b}",
+   "words": [
+    "a{a,b}",
+    "a-x",
+    "\"a",
+    "\"b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w -x $''$'c'{a,b} '\\n'\"\\$x\"",
+   "words": [
+    "-x",
+    "ca",
+    "cb",
+    "\\n$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}{d} ${z}$'' \\{{p,{q,r}}\"a b\"",
+   "words": [
+    "a",
+    "b{d}",
+    "c",
+    "",
+    "{pa b",
+    "{qa b",
+    "{ra b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w @g\"${y}\" \"$x\"c.d'\"' \\{{,c}${y}",
+   "words": [
+    "@g",
+    "a  bc.d\"",
+    "{",
+    "{c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\''\\n'${x}$'' \\a${z}c.d$'c' ${z}{d}c.d",
+   "words": [
+    "'\\na",
+    "b",
+    "a",
+    "c",
+    "c.dc",
+    "c",
+    "{d}c.d"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a{a,b}'$x'c.d ${z} ${x}",
+   "words": [
+    "aa$xc.d",
+    "ab$xc.d",
+    "c",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y} ${x}\"'\" \"a b\"./p${y}",
+   "words": [
+    "a",
+    "b'",
+    "a b./p"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{b1'' \"${y}\"${x} \\\"-x",
+   "words": [
+    "{b1",
+    "a",
+    "b",
+    "\"-x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '$x'\"$x\" $'c' \"$x\"''{d}",
+   "words": [
+    "$xa  b",
+    "c",
+    "a  b{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}'$x' {d}'{a,b}' \\\"$'c'",
+   "words": [
+    "a",
+    "b$x",
+    "{d}{a,b}",
+    "\"c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}$''e_f 'a b'\"\\$x\" ${y}",
+   "words": [
+    "{d}e_f",
+    "a b$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}\"$x\" {a,b}${z}{a,b} -x'a b'",
+   "words": [
+    "a",
+    "ba  b",
+    "a",
+    "c",
+    "a",
+    "a",
+    "c",
+    "b",
+    "b",
+    "c",
+    "a",
+    "b",
+    "c",
+    "b",
+    "-xa b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c' '{a,b}'./p b1{a,b}$'c'",
+   "words": [
+    "c",
+    "{a,b}./p",
+    "b1ac",
+    "b1bc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'a@g \"a b\"${y} {,c}",
+   "words": [
+    "'a@g",
+    "a b",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}'' \"'\"\"\" $''{p,{q,r}}'$x'",
+   "words": [
+    "a",
+    "b",
+    "'",
+    "p$x",
+    "q$x",
+    "r$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c''$x' $'c''a b' {,c}",
+   "words": [
+    "c$x",
+    "ca b",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}\"a b\"a $''c.d'\"' b1",
+   "words": [
+    "{d}a ba",
+    "c.d\"",
+    "b1"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a\"${y}\"\"${y}\" $'c''a b'\"\\$x\" \\'{a,b}",
+   "words": [
+    "a",
+    "ca b$x",
+    "'a",
+    "'b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '{a,b}'${z}{a,b} \\''\"''{a,b}'b1 \\'\"'\"",
+   "words": [
+    "{a,b}",
+    "c",
+    "a",
+    "{a,b}",
+    "c",
+    "b",
+    "'\"{a,b}b1",
+    "''"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c' ${y}$'' ${y}'{a,b}'",
+   "words": [
+    "c",
+    "",
+    "{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w @g\"$x\"'\\n' \\{${y}${x}{a,b} $''${x}'$x'",
+   "words": [
+    "@ga  b\\n",
+    "{a",
+    "ba",
+    "{a",
+    "bb",
+    "a",
+    "b$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{${x}${y} b1 $''b1@g",
+   "words": [
+    "{a",
+    "b",
+    "b1",
+    "b1@g"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '$x'${y} $'c'b1\"'\" ${x}$''",
+   "words": [
+    "$x",
+    "cb1'",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a${x}$'c' ./p $'c'",
+   "words": [
+    "aa",
+    "bc",
+    "./p",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"'\"-x ${z}\"$x\"${x} $'c'$''c.d",
+   "words": [
+    "'-x",
+    "c",
+    "a  ba",
+    "b",
+    "cc.d"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w c.d-x \\\"\"\" $''{d}",
+   "words": [
+    "c.d-x",
+    "\"",
+    "{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c'{a,b}a \\a'{a,b}'$'' '\\n'",
+   "words": [
+    "caa",
+    "cba",
+    "a{a,b}",
+    "\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c' \\\"./p \\a$'c'",
+   "words": [
+    "c",
+    "\"./p",
+    "ac"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\" c.d $''\"\\$x\"",
+   "words": [
+    "",
+    "c.d",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'$'' ${z} $''\"${y}\"",
+   "words": [
+    "'",
+    "c",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}\"$x\" @g{a,b} \"'\"",
+   "words": [
+    "a  b",
+    "@ga",
+    "@gb",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c' b1a \\{-x",
+   "words": [
+    "c",
+    "b1a",
+    "{-x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {p,{q,r}}\"'\"$'c' {d}\"a b\" \\{\"\\$x\"$''${y}",
+   "words": [
+    "p'c",
+    "q'c",
+    "r'c",
+    "{d}a b",
+    "{$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\\$x\"e_f '$x'{a,b}${x} ${z}{p,{q,r}}",
+   "words": [
+    "$xe_f",
+    "$xaa",
+    "b",
+    "$xba",
+    "b",
+    "c",
+    "p",
+    "c",
+    "q",
+    "c",
+    "r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {p,{q,r}} \\{\"\"c.d '$x'",
+   "words": [
+    "p",
+    "q",
+    "r",
+    "{c.d",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{${y}$''$'' ${z} \\\"a",
+   "words": [
+    "{",
+    "c",
+    "\"a"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d} {,c}${y}e_f \\\"{,c}",
+   "words": [
+    "{d}",
+    "e_f",
+    "ce_f",
+    "\"",
+    "\"c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}{a,b}\"${y}\" ${y}\"'\"@g {a,b}${z}$'c'",
+   "words": [
+    "{d}a",
+    "{d}b",
+    "'@g",
+    "a",
+    "c",
+    "c",
+    "b",
+    "c",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'a${z}$'' \"'\" '{a,b}'$''${z}",
+   "words": [
+    "'a",
+    "c",
+    "",
+    "'",
+    "{a,b}",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z}$'c' ${z}{p,{q,r}} ${z}$''$''",
+   "words": [
+    "c",
+    "c",
+    "c",
+    "p",
+    "c",
+    "q",
+    "c",
+    "r",
+    "c",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {,c} a{a,b} \\\"'$x'b1",
+   "words": [
+    "c",
+    "aa",
+    "ab",
+    "\"$xb1"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w c.d{a,b}-x @g ${x}'{a,b}'${y}",
+   "words": [
+    "c.da-x",
+    "c.db-x",
+    "@g",
+    "a",
+    "b{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}${z} \\ae_fa${y} {a,b}",
+   "words": [
+    "c",
+    "ae_fa",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}$''@g {p,{q,r}}${z} {d}./p",
+   "words": [
+    "@g",
+    "p",
+    "c",
+    "q",
+    "c",
+    "r",
+    "c",
+    "{d}./p"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w -x\"$x\" '{a,b}'b1{d} \\\"{,c}$''",
+   "words": [
+    "-xa  b",
+    "{a,b}b1{d}",
+    "\"",
+    "\"c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\"${y}'$x' \"${y}\"./p \\\"$'c'${y}",
+   "words": [
+    "$x",
+    "./p",
+    "\"c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c'e_f '\\n' \\a{,c}${x}",
+   "words": [
+    "ce_f",
+    "\\n",
+    "aa",
+    "b",
+    "aca",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a${z}-x '\\n'{p,{q,r}}./p a",
+   "words": [
+    "a",
+    "c",
+    "-x",
+    "\\np./p",
+    "\\nq./p",
+    "\\nr./p",
+    "a"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\"$''${z} \"${y}\"${x}$'c' {a,b}c.d",
+   "words": [
+    "",
+    "c",
+    "a",
+    "bc",
+    "ac.d",
+    "bc.d"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x} \\{$''${x} ${x}$''$'c'",
+   "words": [
+    "a",
+    "b",
+    "{a",
+    "b",
+    "a",
+    "bc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}''\"'\" '\\n'{,c} \\{${y}'\\n'",
+   "words": [
+    "{d}'",
+    "\\n",
+    "\\nc",
+    "{\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"${y}\"'\\n' \"\\$x\" $'c'$'c'c.d",
+   "words": [
+    "\\n",
+    "$x",
+    "ccc.d"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z} ${z} \"$x\"",
+   "words": [
+    "c",
+    "c",
+    "a  b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '{a,b}'a\"a b\" {,c} \\\"\"\"'a b'",
+   "words": [
+    "{a,b}aa b",
+    "c",
+    "\"a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b}$''$'c' ${z}$'c' {d}{p,{q,r}}",
+   "words": [
+    "ac",
+    "bc",
+    "c",
+    "c",
+    "{d}p",
+    "{d}q",
+    "{d}r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c'{d}{d} -xb1 \\{$''-x./p",
+   "words": [
+    "c{d}{d}",
+    "-xb1",
+    "{-x./p"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '$x'e_f$'c' {d} \\a${z}",
+   "words": [
+    "$xe_fc",
+    "{d}",
+    "a",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}${z}{a,b} \\{e_fc.d$'c' $'c''$x'c.d",
+   "words": [
+    "{d}",
+    "c",
+    "a",
+    "{d}",
+    "c",
+    "b",
+    "{e_fc.dc",
+    "c$xc.d"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {,c}'{a,b}'${y} \"'\"\"\"'' {,c}${z}'$x'",
+   "words": [
+    "{a,b}",
+    "c{a,b}",
+    "'",
+    "c",
+    "$x",
+    "c",
+    "c",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\''\\n' '' \"${y}\"''",
+   "words": [
+    "'\\n",
+    "",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '' \\{\"\\$x\"\"'\" \\a$'c'${y}",
+   "words": [
+    "",
+    "{$x'",
+    "ac"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"a b\" \"a b\"\"${y}\" $''\"'\"",
+   "words": [
+    "a b",
+    "a b",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"$''\"a b\"e_f \\a${y}{d} \\{$'c'",
+   "words": [
+    "\"a be_f",
+    "a{d}",
+    "{c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'''''$x' ${y}'\"' 'a b'${x}{p,{q,r}}",
+   "words": [
+    "$x",
+    "\"",
+    "a ba",
+    "bp",
+    "a ba",
+    "bq",
+    "a ba",
+    "br"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}-x \"\" {p,{q,r}}",
+   "words": [
+    "a",
+    "b-x",
+    "",
+    "p",
+    "q",
+    "r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w b1 \\\"$'c'$'''{a,b}' 'a b'",
+   "words": [
+    "b1",
+    "\"c{a,b}",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${z} \"a b\"${y}-x ${y}$'c''{a,b}'",
+   "words": [
+    "c",
+    "a b-x",
+    "c{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'''\"'{d} -x {d}",
+   "words": [
+    "\"{d}",
+    "-x",
+    "{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c' '$x'${x}\"a b\" '\"'${x}{,c}",
+   "words": [
+    "c",
+    "$xa",
+    "ba b",
+    "\"a",
+    "b",
+    "\"a",
+    "bc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ''{a,b} '\"'@g$'' ${x}",
+   "words": [
+    "a",
+    "b",
+    "\"@g",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y} $'c'{d}$'c' \\'{a,b}{p,{q,r}}{,c}",
+   "words": [
+    "c{d}c",
+    "'ap",
+    "'apc",
+    "'aq",
+    "'aqc",
+    "'ar",
+    "'arc",
+    "'bp",
+    "'bpc",
+    "'bq",
+    "'bqc",
+    "'br",
+    "'brc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"{p,{q,r}}$'c' c.da{d} c.d",
+   "words": [
+    "\"pc",
+    "\"qc",
+    "\"rc",
+    "c.da{d}",
+    "c.d"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{'$x' \\a{,c}$'c''\\n' \\'${y}",
+   "words": [
+    "{$x",
+    "ac\\n",
+    "acc\\n",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}$'c' '\\n'{,c}$'c' \\{$''",
+   "words": [
+    "a",
+    "bc",
+    "\\nc",
+    "\\ncc",
+    "{"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"${y}\"{a,b}./p {p,{q,r}}\"\" \"${y}\"'a b'a",
+   "words": [
+    "a./p",
+    "b./p",
+    "p",
+    "q",
+    "r",
+    "a ba"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b}\"'\" {p,{q,r}} $''",
+   "words": [
+    "a'",
+    "b'",
+    "p",
+    "q",
+    "r",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c' '{a,b}' \\a@g",
+   "words": [
+    "c",
+    "{a,b}",
+    "a@g"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\\n'c.d'{a,b}' $'c' '$x'",
+   "words": [
+    "\\nc.d{a,b}",
+    "c",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w c.d \\ab1{a,b} $''\"\"'\"'",
+   "words": [
+    "c.d",
+    "ab1a",
+    "ab1b",
+    "\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"${y}\"$'c' \\'''./p \\'${y}",
+   "words": [
+    "c",
+    "'./p",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d} ${z} -x",
+   "words": [
+    "{d}",
+    "c",
+    "-x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x} ./p${y}'$x' {d}",
+   "words": [
+    "a",
+    "b",
+    "./p$x",
+    "{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w 'a b'e_f \"'\"\"\\$x\" $''",
+   "words": [
+    "a be_f",
+    "'$x",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{{a,b}$'' {p,{q,r}}'\\n' \\'${y}",
+   "words": [
+    "{a",
+    "{b",
+    "p\\n",
+    "q\\n",
+    "r\\n",
+    "'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b}'' '\"'$'c''\"' \\a\"\"$'c'${y}",
+   "words": [
+    "a",
+    "b",
+    "\"c\"",
+    "ac"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c'${z} \\a${x}e_f'$x' {d}",
+   "words": [
+    "c",
+    "c",
+    "aa",
+    "be_f$x",
+    "{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w b1 '{a,b}'@gb1 \"\"'a b'",
+   "words": [
+    "b1",
+    "{a,b}@gb1",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}${x} {,c} {d}\"\\$x\"$''",
+   "words": [
+    "a",
+    "ba",
+    "b",
+    "c",
+    "{d}$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'./pb1e_f '\\n' $''{p,{q,r}}",
+   "words": [
+    "'./pb1e_f",
+    "\\n",
+    "p",
+    "q",
+    "r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{{a,b} ${y}''\"\\$x\" {d}'$x'",
+   "words": [
+    "{a",
+    "{b",
+    "$x",
+    "{d}$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\\$x\"$'' {d} {p,{q,r}}",
+   "words": [
+    "$x",
+    "{d}",
+    "p",
+    "q",
+    "r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"'\"'a b' ${x} \"${y}\"$'c'e_f",
+   "words": [
+    "'a b",
+    "a",
+    "b",
+    "ce_f"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {,c}'\\n' $''{d}\"${y}\" \"\\$x\"",
+   "words": [
+    "\\n",
+    "c\\n",
+    "{d}",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '{a,b}'\"$x\"'$x' e_f$'' '\"'",
+   "words": [
+    "{a,b}a  b$x",
+    "e_f",
+    "\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"'\" 'a b'{d} \\a$'c'{p,{q,r}}@g",
+   "words": [
+    "'",
+    "a b{d}",
+    "acp@g",
+    "acq@g",
+    "acr@g"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w a\"\" $'c'\"${y}\" {,c}'\\n'",
+   "words": [
+    "a",
+    "c",
+    "\\n",
+    "c\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w e_fb1'\"' \"a b\" ${z}",
+   "words": [
+    "e_fb1\"",
+    "a b",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}@g @g ./p'\\n'",
+   "words": [
+    "@g",
+    "@g",
+    "./p\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{${y}'a b' $'c'$'' \\a./p",
+   "words": [
+    "{a b",
+    "c",
+    "a./p"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ./p @g'{a,b}'\"$x\" ''",
+   "words": [
+    "./p",
+    "@g{a,b}a  b",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}${y} \\{{p,{q,r}} {p,{q,r}}",
+   "words": [
+    "{p",
+    "{q",
+    "{r",
+    "p",
+    "q",
+    "r"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\"''a b'$'' {d}$''$'c' -x${x}",
+   "words": [
+    "\"a b",
+    "{d}c",
+    "-xa",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c'\"\" ${z}${y} \\\"{a,b}{d}{a,b}",
+   "words": [
+    "c",
+    "c",
+    "\"a{d}a",
+    "\"a{d}b",
+    "\"b{d}a",
+    "\"b{d}b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w @g@g'{a,b}' \"\"\"\" '\"'-x./p",
+   "words": [
+    "@g@g{a,b}",
+    "",
+    "\"-x./p"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w a{a,b}'\"' @g ${x}\"\"",
+   "words": [
+    "aa\"",
+    "ab\"",
+    "@g",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a\"$x\"$'c'-x \"a b\"'\\n'b1 'a b''\\n'",
+   "words": [
+    "aa  bc-x",
+    "a b\\nb1",
+    "a b\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {p,{q,r}} \\{@g {p,{q,r}}\"a b\"-x",
+   "words": [
+    "p",
+    "q",
+    "r",
+    "{@g",
+    "pa b-x",
+    "qa b-x",
+    "ra b-x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\\n''\\n'${x} $'' $''",
+   "words": [
+    "\\n\\na",
+    "b",
+    "",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'{d}$'' '{a,b}'{p,{q,r}}'\"' \"\\$x\"'a b''a b'",
+   "words": [
+    "'{d}",
+    "{a,b}p\"",
+    "{a,b}q\"",
+    "{a,b}r\"",
+    "$xa ba b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w b1$''{d} ${z}${z}{d} \"$x\"${z}@g",
+   "words": [
+    "b1{d}",
+    "c",
+    "c",
+    "{d}",
+    "a  b",
+    "c",
+    "@g"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"a b\" \\\"{d} \"$x\"e_f'{a,b}'",
+   "words": [
+    "a b",
+    "\"{d}",
+    "a  be_f{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b}-x{p,{q,r}} $'c''{a,b}' '$x'",
+   "words": [
+    "a-xp",
+    "a-xq",
+    "a-xr",
+    "b-xp",
+    "b-xq",
+    "b-xr",
+    "c{a,b}",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}a \"${y}\"{,c}{,c} ./p",
+   "words": [
+    "a",
+    "",
+    "c",
+    "c",
+    "cc",
+    "./p"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d} {d}{d} ${x}",
+   "words": [
+    "{d}",
+    "{d}{d}",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"''c.d \"'\"{p,{q,r}}-x '\"'$'c''\\n'",
+   "words": [
+    "\"c.d",
+    "'p-x",
+    "'q-x",
+    "'r-x",
+    "\"c\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ./p${z} e_f{,c} \\'${y}$'c'\"'\"",
+   "words": [
+    "./p",
+    "c",
+    "e_f",
+    "e_fc",
+    "'c'"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a${x}'{a,b}' \\ab1\"\"$'c' ./p\"\"'\"'",
+   "words": [
+    "aa",
+    "b{a,b}",
+    "ab1c",
+    "./p\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a\"\\$x\"${x}${x} ${z} \\a${x}''",
+   "words": [
+    "a$xa",
+    "ba",
+    "b",
+    "c",
+    "aa",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\" \"\"\"${y}\"\"\\$x\" \\{\"'\"{d}",
+   "words": [
+    "",
+    "$x",
+    "{'{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $''{,c}$'' $''$'c'$'c' '\\n'",
+   "words": [
+    "",
+    "c",
+    "cc",
+    "\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'' @g{d}\"a b\" $''./p\"\\$x\"",
+   "words": [
+    "",
+    "@g{d}a b",
+    "./p$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '' '\"'{d} 'a b'''",
+   "words": [
+    "",
+    "\"{d}",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"a b\"$'c' \"$x\"\"\\$x\" {,c}e_f",
+   "words": [
+    "a bc",
+    "a  b$x",
+    "e_f",
+    "ce_f"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b} \\a\"${y}\" ${y}\"$x\"",
+   "words": [
+    "a",
+    "b",
+    "a",
+    "a  b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $''@g \"$x\" \"$x\"{p,{q,r}}",
+   "words": [
+    "@g",
+    "a  b",
+    "a  bp",
+    "a  bq",
+    "a  br"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $''{d}$'' '\\n' {d}",
+   "words": [
+    "{d}",
+    "\\n",
+    "{d}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '$x'@g \"\\$x\"${x} ${z}e_f${x}",
+   "words": [
+    "$x@g",
+    "$xa",
+    "b",
+    "c",
+    "e_fa",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\"'./p{p,{q,r}} \\'{a,b}a{,c} {d}./p",
+   "words": [
+    "\"./pp",
+    "\"./pq",
+    "\"./pr",
+    "'aa",
+    "'aac",
+    "'ba",
+    "'bac",
+    "{d}./p"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d}$'' ${y}$'c' {a,b}@g",
+   "words": [
+    "{d}",
+    "c",
+    "a@g",
+    "b@g"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\'\"${y}\" \\{${x}$'' b1",
+   "words": [
+    "'",
+    "{a",
+    "b",
+    "b1"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'''\\n'${x} '$x'${x}{p,{q,r}} ${y}\"\\$x\"",
+   "words": [
+    "\\na",
+    "b",
+    "$xa",
+    "bp",
+    "$xa",
+    "bq",
+    "$xa",
+    "br",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ''$'' \\'\"a b\"${x}$'' ${y}\"a b\"{a,b}",
+   "words": [
+    "",
+    "'a ba",
+    "b",
+    "a ba",
+    "a bb"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"\\$x\"{d} $'' \"a b\"",
+   "words": [
+    "$x{d}",
+    "",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '$x' {,c} 'a b'",
+   "words": [
+    "$x",
+    "c",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${y}${y}'a b' '$x' $''",
+   "words": [
+    "a b",
+    "$x",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c'\"'\" ${x}$'c'\"\\$x\" \"a b\"'$x'",
+   "words": [
+    "c'",
+    "a",
+    "bc$x",
+    "a b$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b} \\a${z} \\''$x''a b'$'c'",
+   "words": [
+    "a",
+    "b",
+    "a",
+    "c",
+    "'$xa bc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'' ${z}b1./p \"a b\"{,c}'\\n'",
+   "words": [
+    "",
+    "c",
+    "b1./p",
+    "a b\\n",
+    "a bc\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w a \\\"\"$x\" 'a b'{,c}",
+   "words": [
+    "a",
+    "\"a  b",
+    "a b",
+    "a bc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x}'$x' '\\n''\"' \\a${x}'$x'b1",
+   "words": [
+    "a",
+    "b$x",
+    "\\n\"",
+    "aa",
+    "b$xb1"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"a b\"c.d${y} \"a b\"''$'c' \\\"./p",
+   "words": [
+    "a bc.d",
+    "a bc",
+    "\"./p"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\\n'\"'\"${z} a{,c} ${y}",
+   "words": [
+    "\\n'",
+    "c",
+    "a",
+    "ac"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {p,{q,r}}${x} \"a b\"{p,{q,r}} \\a{,c}${x}",
+   "words": [
+    "pa",
+    "b",
+    "qa",
+    "b",
+    "ra",
+    "b",
+    "a bp",
+    "a bq",
+    "a br",
+    "aa",
+    "b",
+    "aca",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'' \\\"\"'\"'\\n' \\a\"${y}\"",
+   "words": [
+    "",
+    "\"'\\n",
+    "a"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\"''{a,b}' ./p'\"' ''{a,b}{p,{q,r}}",
+   "words": [
+    "\"{a,b}",
+    "./p\"",
+    "ap",
+    "aq",
+    "ar",
+    "bp",
+    "bq",
+    "br"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $''{,c} ${z}{,c}./p '{a,b}'",
+   "words": [
+    "",
+    "c",
+    "c",
+    "./p",
+    "c",
+    "c./p",
+    "{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {d} c.db1 {,c}\"\"{,c}",
+   "words": [
+    "{d}",
+    "c.db1",
+    "",
+    "c",
+    "c",
+    "cc"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '' \\''{a,b}' @g",
+   "words": [
+    "",
+    "'{a,b}",
+    "@g"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"'\"{,c}\"\" \\\"$'c''\"' $''",
+   "words": [
+    "'",
+    "'c",
+    "\"c\"",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'' {a,b}${y}$'c' $'c'''",
+   "words": [
+    "",
+    "ac",
+    "bc",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"${y}\" \"${y}\"{a,b} ${y}\"\"",
+   "words": [
+    "",
+    "a",
+    "b",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\{${y}$'c' \\a\"$x\"$'c''\\n' ${y}\"'\"$'c'",
+   "words": [
+    "{c",
+    "aa  bc\\n",
+    "'c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w c.d\"'\" -x 'a b'",
+   "words": [
+    "c.d'",
+    "-x",
+    "a b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'c'b1$'c' \"a b\"${y} @g{,c}b1",
+   "words": [
+    "cb1c",
+    "a b",
+    "@gb1",
+    "@gcb1"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\\"$'c' c.d$''\"$x\" $''",
+   "words": [
+    "\"c",
+    "c.da  b",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b}\"\"'{a,b}' e_f${x} ${y}${y}",
+   "words": [
+    "a{a,b}",
+    "b{a,b}",
+    "e_fa",
+    "b"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w $'' b1\"'\"./p '\\n'",
+   "words": [
+    "",
+    "b1'./p",
+    "\\n"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a$''{d}{a,b} ${z} a@g''",
+   "words": [
+    "a{d}a",
+    "a{d}b",
+    "c",
+    "a@g"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '{a,b}'c.d'a b' \\a{,c}\"\\$x\"\"$x\" \\{'\"'",
+   "words": [
+    "{a,b}c.da b",
+    "a$xa  b",
+    "ac$xa  b",
+    "{\""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \"$x\"$'c' \\\"{p,{q,r}}$'' 'a b'-x'{a,b}'",
+   "words": [
+    "a  bc",
+    "\"p",
+    "\"q",
+    "\"r",
+    "a b-x{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a${z} {a,b}$'c' \"\\$x\"'{a,b}'",
+   "words": [
+    "a",
+    "c",
+    "ac",
+    "bc",
+    "$x{a,b}"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w '\\n'''{d} '\\n'$'''\"' '$x'",
+   "words": [
+    "\\n{d}",
+    "\\n\"",
+    "$x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w ${x} $''@g'a b' ${z}${z}",
+   "words": [
+    "a",
+    "b",
+    "@ga b",
+    "c",
+    "c"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {a,b}$'' '\"'{p,{q,r}} -x",
+   "words": [
+    "a",
+    "b",
+    "\"p",
+    "\"q",
+    "\"r",
+    "-x"
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w {,c}./p \\{'a b'\"$x\" {,c}${z}$''",
+   "words": [
+    "./p",
+    "c./p",
+    "{a ba  b",
+    "c",
+    "",
+    "c",
+    "c",
+    ""
+   ]
+  },
+  {
+   "line": "x='a  b'; y=; z=' c '; printf '%s\\0' w \\a\"${y}\"'\"'$'' e_f{p,{q,r}}'\\n' \"a b\"$''",
+   "words": [
+    "a\"",
+    "e_fp\\n",
+    "e_fq\\n",
+    "e_fr\\n",
+    "a b"
+   ]
+  }
+ ]
+}

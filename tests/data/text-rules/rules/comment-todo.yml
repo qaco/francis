@@ -1,0 +1,3 @@
+language: comment
+message: 'a TODO in a comment'
+regex: '\bTODO\b'

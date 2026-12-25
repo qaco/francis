@@ -1,0 +1,21 @@
+# A small policy on git and gh for the tests.
+
+unknown = "ask"
+unsupported = "ask"
+
+[git.deny]
+commit = {}
+push = {}
+stash = { all_but = ["list", "show"] }
+
+[git.ask]
+pull = {}
+rebase = {}
+branch = { with_args = ["-D", "--delete"] }
+
+[gh.deny]
+pr = { only = ["create", "merge", "comment"] }
+codespace = {}
+
+[gh.ask]
+api = { with_args = ["-X", "-f"] }

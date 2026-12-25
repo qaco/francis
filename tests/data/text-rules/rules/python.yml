@@ -1,0 +1,4 @@
+language: python
+message: 'an assert'
+rule:
+  kind: assert_statement

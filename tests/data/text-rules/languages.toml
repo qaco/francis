@@ -1,0 +1,5 @@
+# The languages of the test rules by file suffix; ast-grep parses all but prose
+# (the text of Markdown outside its code), which francis reads itself.
+cpp = [".cpp", ".h"]
+python = [".py"]
+prose = [".md"]

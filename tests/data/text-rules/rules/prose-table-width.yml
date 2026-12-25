@@ -1,0 +1,3 @@
+language: prose
+message: 'a Markdown table wider than 40 columns'
+regex: '^(?=\s*\|).{41,}'
