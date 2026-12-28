@@ -6,7 +6,7 @@ from itertools import islice
 from pathlib import Path
 
 from francis.command_line.programs.model import Program
-from francis.command_line.unknown import UNKNOWN
+from francis.command_line.unknown import UNKNOWN, unsupported_message
 
 
 # Yield, for each word of args from start on, its index and whether known reads it
@@ -258,8 +258,8 @@ def configuration(
     if any(UNKNOWN in text for text in [*options, *set_here.values()]):
         return None
     if set_here:
-        message = (
+        reason = (
             f"francis does not read the configuration {', '.join(set_here)} selects"
         )
-        raise NotImplementedError(message)
+        raise NotImplementedError(unsupported_message(reason, " ".join(args)))
     return tuple(options)

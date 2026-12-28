@@ -653,10 +653,11 @@ def _word_directories(
                 # The words after a second one are relative to a directory known
                 # only as the line runs.
                 if named_by is not None:
-                    unread.append(
-                        f"francis does not read two programs that change "
-                        f"directory in one command: {named_by} and {word}"
+                    reason = (
+                        "francis does not read two programs that change "
+                        "directory in one command"
                     )
+                    unread.append(unsupported_message(reason, f"{named_by} and {word}"))
                     return found + [[Path(UNKNOWN)]] * (len(words) - position)
                 named_by = word
                 start = next(operand_indices(words, known, position + 1), len(words))

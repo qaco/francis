@@ -54,6 +54,9 @@ class _Braces(NamedTuple):
     closings: dict[int, int]
     commas: dict[int, list[int]]
 
+    def word(self) -> str:
+        return "".join(text for text, _ in self.tokens)
+
 
 # The words tokens[start:end] of braces expand to, braces depth levels down.
 def _expanded(braces: _Braces, start: int, end: int, depth: int) -> list[list[Piece]]:
@@ -77,8 +80,7 @@ def _expanded(braces: _Braces, start: int, end: int, depth: int) -> list[list[Pi
             f"francis does not read braces that expand to more than {MOST_WORDS} "
             f"words or {_MOST_PIECES} pieces"
         )
-        whole_word = "".join(text for text, _ in braces.tokens)
-        raise NotImplementedError(unsupported_message(reason, whole_word))
+        raise NotImplementedError(unsupported_message(reason, braces.word()))
     return [list(itertools.chain(*product)) for product in itertools.product(*parts)]
 
 
@@ -90,8 +92,7 @@ def _brace_choices(
         reason = (
             f"francis does not read braces that nest more than {_DEEPEST_BRACES} deep"
         )
-        whole_word = "".join(text for text, _ in braces.tokens)
-        raise NotImplementedError(unsupported_message(reason, whole_word))
+        raise NotImplementedError(unsupported_message(reason, braces.word()))
     commas = braces.commas[opening]
     if commas:
         bounds = [opening, *commas, closing]
@@ -102,6 +103,6 @@ def _brace_choices(
         ]
     inside = "".join(text for text, _ in braces.tokens[opening + 1 : closing])
     if _SEQUENCE.fullmatch(inside):
-        message = f"francis does not read brace sequences: {{{inside}}}"
-        raise NotImplementedError(message)
+        reason = "francis does not read brace sequences"
+        raise NotImplementedError(unsupported_message(reason, braces.word()))
     return None
