@@ -153,7 +153,7 @@ def _tool_findings(
                 why = f"which {name} does not know and may correct to another"
                 yield "unknown", f"{name} {subcommand} ({why})"
             elif isinstance(line, aliases.Unfollowed):
-                yield "unsupported", f"{line.reason}: {name} {subcommand}"
+                yield "unsupported", line.message
             else:
                 yield from _findings(policy, line, depth + 1)
 

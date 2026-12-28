@@ -88,15 +88,15 @@ def _text(pieces: list[Piece]) -> str:
     # Bash expands a tilde after the `=` of a word shaped as an assignment, or after
     # a `:` in its value, as in `dd of=~/x`.
     if not quoted and _ASSIGNMENT_TILDE.match(first):
-        message = f"francis does not read the tilde of {text}"
-        raise NotImplementedError(message)
+        reason = "francis does not read a tilde after `=` or `:`"
+        raise NotImplementedError(unsupported_message(reason, text))
     if quoted or not first.startswith("~"):
         return text
     elif first.startswith("~/") or (first == "~" and len(pieces) == 1):
         return str(Path.home()) + text[1:]
     else:
-        message = f"francis does not read the tilde prefix of {text}"
-        raise NotImplementedError(message)
+        reason = "francis does not read this tilde prefix"
+        raise NotImplementedError(unsupported_message(reason, text))
 
 
 # The pieces node spells, before braces are expanded; with split, each run of blanks

@@ -64,6 +64,22 @@ def test_tilde(monkeypatch: pytest.MonkeyPatch) -> None:
         assert unsupported(command, "tilde"), command
 
 
+# The message names text known only as the line runs as <unknown>, not as the
+# character that stands for it.
+@pytest.mark.parametrize(
+    ("command", "construct"),
+    [
+        ("echo ~$nope", "tilde"),
+        ("echo of=~$nope", "tilde"),
+        ("env -C a $d/git -C b status", "change directory"),
+    ],
+)
+def test_unsupported_message_shows_unknown_text(command: str, construct: str) -> None:
+    found = read(command, _ROOT, {}).unsupported
+    assert any(construct in text and "<unknown>" in text for text in found), found
+    assert not any(UNKNOWN in text for text in found), found
+
+
 @pytest.mark.parametrize(
     ("command", "words"),
     [
@@ -152,9 +168,13 @@ def test_braces_past_their_bounds(command: str, message: str) -> None:
     assert unsupported(command, message), command
 
 
-@pytest.mark.parametrize("command", ["echo {1..3}", "git {p,{1..2}}"])
-def test_brace_sequence_is_unsupported(command: str) -> None:
-    assert unsupported(command, "brace sequences"), command
+# The message names the whole word, not the sequence alone.
+@pytest.mark.parametrize(
+    ("command", "word"),
+    [("echo x{1..3}y", "x{1..3}y"), ("git {p,{1..2}}", "{p,{1..2}}")],
+)
+def test_brace_sequence_is_unsupported(command: str, word: str) -> None:
+    assert unsupported(command, re.escape(f"brace sequences: {word}")), command
 
 
 def test_braces_without_comma_or_sequence_are_text() -> None:

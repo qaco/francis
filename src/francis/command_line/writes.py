@@ -30,7 +30,7 @@ from francis.command_line.shell import (
     program_name,
     run_positions,
 )
-from francis.command_line.unknown import UNKNOWN, shown, unsupported_message
+from francis.command_line.unknown import UNKNOWN, shown
 
 
 # What commands write: files, and directories under which they may write any file.
@@ -174,20 +174,19 @@ def _run_writes(
         lines = list(aliases.resolutions(name, command, position, first, depth))
         followed = bool(lines) and all(isinstance(line, Reading) for line in lines)
         rewrites_tree |= known.unknown_subcommand_rewrites_tree and not followed
-        found += _alias_writes(lines, command, f"{name} {words[first]}", depth)
+        found += _alias_writes(lines, command, depth)
     if rewrites_tree or inner.writes.runs_hooks:
-        text = shown(" ".join(command.words))
         # _working_trees raises NotImplementedError when the line selects a
         # configuration francis does not read.
         try:
             trees = _working_trees(command, known, position, bases)
         except NotImplementedError as error:
-            found.unsupported.append(unsupported_message(str(error), text))
+            found.unsupported.append(str(error))
         else:
             # A directory the line creates, as `mkdir new && git -C new ...` does,
             # lies in no tree git can find yet.
             if trees is None or not all(map(is_directory, tool_bases)):
-                found.unknown.append(text)
+                found.unknown.append(shown(" ".join(command.words)))
             elif rewrites_tree:
                 found.directories += trees
             # The repository's hooks run from the top of its working tree, and
@@ -197,12 +196,11 @@ def _run_writes(
     return found
 
 
-# What the resolutions of the subcommand of command, named by run, write beyond the
-# working tree an unresolved one may rewrite.
+# What the resolutions of the subcommand of command write beyond the working tree
+# an unresolved one may rewrite.
 def _alias_writes(
     lines: list[Reading | aliases.Unresolved],
     command: SimpleCommand,
-    run: str,
     depth: int,
 ) -> Written:
     found = Written()
@@ -210,7 +208,7 @@ def _alias_writes(
         if isinstance(line, Reading):
             found += written(line, depth + 1)
         elif isinstance(line, aliases.Unfollowed):
-            found.unsupported.append(f"{line.reason}: {run}")
+            found.unsupported.append(line.message)
         # An alias the guards cannot read may run any command.
         elif line == "alias":
             found.unknown.append(shown(" ".join(command.words)))

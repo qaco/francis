@@ -7,14 +7,14 @@ from typing import Literal, NamedTuple
 
 from francis.command_line.programs import PROGRAMS, configuration
 from francis.command_line.shell import Reading, SimpleCommand, any_unknown, read
-from francis.command_line.unknown import UNKNOWN
+from francis.command_line.unknown import UNKNOWN, unsupported_message
 from francis.run_caches import per_run
 
 _DEEPEST_ALIASES = 5
 
 
 class Unfollowed(NamedTuple):
-    reason: str
+    message: str
 
 
 # Why a subcommand may run any command: "alias", francis cannot tell what alias it
@@ -44,7 +44,8 @@ def resolutions(
         yield "alias"
         return
     if known.aliases == "unsupported":
-        yield Unfollowed(f"francis does not read {name}'s aliases")
+        reason = f"francis does not read {name}'s aliases"
+        yield Unfollowed(unsupported_message(reason, f"{name} {subcommand}"))
         return
     try:
         config_options = configuration(
@@ -94,9 +95,10 @@ def _resolutions_from(  # noqa: PLR0913
     if listed is None:
         yield "alias"
     elif alias is not None and depth >= _DEEPEST_ALIASES:
-        yield Unfollowed(
+        reason = (
             f"francis follows at most {_DEEPEST_ALIASES} aliases one through another"
         )
+        yield Unfollowed(unsupported_message(reason, f"{name} {subcommand}"))
     elif alias is not None:
         rest = shlex.join(command.words[index + 1 :])
         if alias.startswith("!"):
